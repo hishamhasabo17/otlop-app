@@ -196,7 +196,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              SvgPicture.asset('assets/icons/icon-github-1 1.svg'),
+                              SvgPicture.asset('assets/icons/icon_github.svg'),
                               const SizedBox(width: 8),
                               const Text('GitHub', style: TextStyle(fontSize: 12)),
                             ],
@@ -218,7 +218,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              SvgPicture.asset('assets/icons/gitlab-seeklogo.com 1.svg'),
+                              SvgPicture.asset('assets/icons/icon_gitlab.svg'),
                               const SizedBox(width: 8),
                               const Text('GitLab', style: TextStyle(fontSize: 12)),
                             ],

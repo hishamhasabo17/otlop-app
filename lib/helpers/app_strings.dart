@@ -27,8 +27,8 @@ class AppStrings {
       "Username must contain at least 3 letters.";
   static const String usernameInvalidFormat =
       "Username can only contain letters and numbers.";
-  static const String passwordAtLeast8Char =
-      'Password must be at least 8 characters long.';
+  static const String passwordAtLeast6Char =
+      'Password must be at least 6 characters long.';
   static const String passwordAtLeast1Uppercase =
       'Password must contain at least one uppercase letter.';
   static const String passwordAtLeast1Lowercase =

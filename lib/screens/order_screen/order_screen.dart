@@ -38,7 +38,7 @@ class MyOrdersScreen extends StatelessWidget {
                       date: '15 Aug 2026',
                       status: OrderStatus.delivered,
                       images: [
-                        'assets/images/Iced Coffee.png',
+                        'assets/images/iced_coffee.png',
                         'assets/images/Cheesecake.png',
                       ],
                       itemCount: 3,
@@ -50,7 +50,7 @@ class MyOrdersScreen extends StatelessWidget {
                       date: '12 Aug 2026',
                       status: OrderStatus.processing,
                       images: [
-                        'assets/images/Caramel Drink.png',
+                        'assets/images/caramel_drink.png',
                         'assets/images/Salad.png',
                       ],
                       itemCount: 3,
