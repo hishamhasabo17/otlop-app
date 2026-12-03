@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-class CustomForm extends StatelessWidget {
+class CustomForm extends StatefulWidget {
   final String hintText;
   final IconData? suffix;
+  final bool obscureText;
   final TextEditingController controller;
   final String? Function(String?)? validator;
 
@@ -10,9 +11,17 @@ class CustomForm extends StatelessWidget {
     super.key,
     required this.hintText,
     this.suffix,
+    this.obscureText = false,
     required this.controller,
     this.validator,
   });
+
+  @override
+  State<CustomForm> createState() => _CustomFormState();
+}
+
+class _CustomFormState extends State<CustomForm> {
+  bool _hidden = true;
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +31,12 @@ class CustomForm extends StatelessWidget {
         height: 50,
         child: TextFormField(
           autovalidateMode: AutovalidateMode.onUserInteraction,
-          validator: validator,
-          controller: controller,
+          validator: widget.validator,
+          controller: widget.controller,
+          obscureText: widget.obscureText && _hidden,
           decoration: InputDecoration(
-            hintText: hintText,
-            hintStyle: TextStyle(
+            hintText: widget.hintText,
+            hintStyle: const TextStyle(
               color: Color(0xff9E9E9E),
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -35,13 +45,22 @@ class CustomForm extends StatelessWidget {
             fillColor: Colors.white,
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.red),
+              borderSide: const BorderSide(color: Colors.red),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.grey),
+              borderSide: const BorderSide(color: Colors.grey),
             ),
-            suffixIcon: Icon(suffix),
+            suffixIcon: widget.obscureText
+                ? IconButton(
+                    onPressed: () => setState(() => _hidden = !_hidden),
+                    icon: Icon(
+                      _hidden ? Icons.visibility_off : Icons.visibility,
+                      color: const Color(0xff9E9E9E),
+                      size: 20,
+                    ),
+                  )
+                : (widget.suffix != null ? Icon(widget.suffix) : null),
           ),
         ),
       ),

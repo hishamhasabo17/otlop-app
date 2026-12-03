@@ -84,7 +84,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   CustomForm(
                     controller: passcontroller,
                     hintText: 'Please Enter Your Password',
-                    suffix: Icons.visibility,
+                    obscureText: true,
                     validator: (pass) => Validator.validatePassword(pass!),
                   ),
                   const SizedBox(height: 14),
