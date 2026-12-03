@@ -1,0 +1,355 @@
+From f011caa52d1241952b891872ced86b14dfee1cb5 Mon Sep 17 00:00:00 2001
+From: x <x@x>
+Date: Thu, 3 Dec 2026 14:02:09 +0200
+Subject: [PATCH] Cleanup: single API client, password message, asset names,
+ applicationId
+
+---
+ android/app/build.gradle.kts                        |   4 ++--
+ .../otlop}/MainActivity.kt                          |   2 +-
+ .../icons/{icon-github-1 1.svg => icon_github.svg}  |   0
+ .../{gitlab-seeklogo.com 1.svg => icon_gitlab.svg}  |   0
+ ...erry Cheesecake.png => blueberry_cheesecake.png} | Bin
+ .../images/{Caramel Drink.png => caramel_drink.png} | Bin
+ ...appuccino.png => double_caramel_frappuccino.png} | Bin
+ .../images/{Glazed Donuts.png => glazed_donuts.png} | Bin
+ assets/images/{Iced Coffee.png => iced_coffee.png}  | Bin
+ lib/api/api_client.dart                             |   8 ++++++++
+ lib/api/api_service.dart                            |   9 +++++----
+ lib/auth_data_source.dart                           |   8 +++++---
+ lib/helpers/app_strings.dart                        |   4 ++--
+ lib/helpers/github_button.dart                      |   2 +-
+ lib/helpers/validators.dart                         |   2 +-
+ .../{filter_categoty.dart => filter_category.dart}  |   0
+ lib/screens/filter_screen/filter_screen.dart        |   5 +++--
+ lib/screens/home_screen/home_screen.dart            |   2 +-
+ lib/screens/log_in_screen/log_in_screen.dart        |   4 ++--
+ lib/screens/order_screen/order_screen.dart          |   4 ++--
+ lib/screens/signup/signup_screen.dart               |   4 ++--
+ pubspec.yaml                                        |   2 +-
+ 22 files changed, 36 insertions(+), 24 deletions(-)
+ rename android/app/src/main/kotlin/com/{example/otlop_app => hishamhasabo/otlop}/MainActivity.kt (75%)
+ rename assets/icons/{icon-github-1 1.svg => icon_github.svg} (100%)
+ rename assets/icons/{gitlab-seeklogo.com 1.svg => icon_gitlab.svg} (100%)
+ rename assets/images/{Blueberry Cheesecake.png => blueberry_cheesecake.png} (100%)
+ rename assets/images/{Caramel Drink.png => caramel_drink.png} (100%)
+ rename assets/images/{Double Caramel Frappuccino.png => double_caramel_frappuccino.png} (100%)
+ rename assets/images/{Glazed Donuts.png => glazed_donuts.png} (100%)
+ rename assets/images/{Iced Coffee.png => iced_coffee.png} (100%)
+ create mode 100644 lib/api/api_client.dart
+ rename lib/screens/filter_by_category/{filter_categoty.dart => filter_category.dart} (100%)
+
+diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
+index 285e955..f06664e 100644
+--- a/android/app/build.gradle.kts
++++ b/android/app/build.gradle.kts
+@@ -5,7 +5,7 @@ plugins {
+ }
+ 
+ android {
+-    namespace = "com.example.otlop_app"
++    namespace = "com.hishamhasabo.otlop"
+     compileSdk = flutter.compileSdkVersion
+     ndkVersion = flutter.ndkVersion
+ 
+@@ -16,7 +16,7 @@ android {
+ 
+     defaultConfig {
+         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+-        applicationId = "com.example.otlop_app"
++        applicationId = "com.hishamhasabo.otlop"
+         // You can update the following values to match your application needs.
+         // For more information, see: https://flutter.dev/to/review-gradle-config.
+         minSdk = flutter.minSdkVersion
+diff --git a/android/app/src/main/kotlin/com/example/otlop_app/MainActivity.kt b/android/app/src/main/kotlin/com/hishamhasabo/otlop/MainActivity.kt
+similarity index 75%
+rename from android/app/src/main/kotlin/com/example/otlop_app/MainActivity.kt
+rename to android/app/src/main/kotlin/com/hishamhasabo/otlop/MainActivity.kt
+index 3d79827..9290923 100644
+--- a/android/app/src/main/kotlin/com/example/otlop_app/MainActivity.kt
++++ b/android/app/src/main/kotlin/com/hishamhasabo/otlop/MainActivity.kt
+@@ -1,4 +1,4 @@
+-package com.example.otlop_app
++package com.hishamhasabo.otlop
+ 
+ import io.flutter.embedding.android.FlutterActivity
+ 
+diff --git a/assets/icons/icon-github-1 1.svg b/assets/icons/icon_github.svg
+similarity index 100%
+rename from assets/icons/icon-github-1 1.svg
+rename to assets/icons/icon_github.svg
+diff --git a/assets/icons/gitlab-seeklogo.com 1.svg b/assets/icons/icon_gitlab.svg
+similarity index 100%
+rename from assets/icons/gitlab-seeklogo.com 1.svg
+rename to assets/icons/icon_gitlab.svg
+diff --git a/assets/images/Blueberry Cheesecake.png b/assets/images/blueberry_cheesecake.png
+similarity index 100%
+rename from assets/images/Blueberry Cheesecake.png
+rename to assets/images/blueberry_cheesecake.png
+diff --git a/assets/images/Caramel Drink.png b/assets/images/caramel_drink.png
+similarity index 100%
+rename from assets/images/Caramel Drink.png
+rename to assets/images/caramel_drink.png
+diff --git a/assets/images/Double Caramel Frappuccino.png b/assets/images/double_caramel_frappuccino.png
+similarity index 100%
+rename from assets/images/Double Caramel Frappuccino.png
+rename to assets/images/double_caramel_frappuccino.png
+diff --git a/assets/images/Glazed Donuts.png b/assets/images/glazed_donuts.png
+similarity index 100%
+rename from assets/images/Glazed Donuts.png
+rename to assets/images/glazed_donuts.png
+diff --git a/assets/images/Iced Coffee.png b/assets/images/iced_coffee.png
+similarity index 100%
+rename from assets/images/Iced Coffee.png
+rename to assets/images/iced_coffee.png
+diff --git a/lib/api/api_client.dart b/lib/api/api_client.dart
+new file mode 100644
+index 0000000..7730176
+--- /dev/null
++++ b/lib/api/api_client.dart
+@@ -0,0 +1,8 @@
++import 'package:dio/dio.dart';
++
++/// One shared Dio instance with the API base URL in a single place.
++class ApiClient {
++  static const String baseUrl = 'https://talabat639.runasp.net/api';
++
++  static final Dio dio = Dio(BaseOptions(baseUrl: baseUrl));
++}
+diff --git a/lib/api/api_service.dart b/lib/api/api_service.dart
+index 63ad240..341c42b 100644
+--- a/lib/api/api_service.dart
++++ b/lib/api/api_service.dart
+@@ -1,14 +1,15 @@
+ import 'dart:developer';
+ import 'package:dio/dio.dart';
+ import '../data/product_model.dart';
++import 'api_client.dart';
+ 
+ class DataService {
+-  final Dio dio = Dio();
++  final Dio dio = ApiClient.dio;
+ 
+   Future<List<ProductModel>> getProducts() async {
+     try {
+       final response = await dio.get(
+-        'https://talabat639.runasp.net/api/Products',
++        '/Products',
+       );
+ 
+       final List data = response.data['data'];
+@@ -25,7 +26,7 @@ class DataService {
+   Future<List> getCategories() async {
+     try {
+       final response = await dio.get(
+-        'https://talabat639.runasp.net/api/Products/categories',
++        '/Products/categories',
+       );
+ 
+       return response.data;
+@@ -38,7 +39,7 @@ class DataService {
+   Future<List> getBrands() async {
+     try {
+       final response = await dio.get(
+-        'https://talabat639.runasp.net/api/Products/brands',
++        '/Products/brands',
+       );
+ 
+       return response.data;
+diff --git a/lib/auth_data_source.dart b/lib/auth_data_source.dart
+index 2730de0..d972d2b 100644
+--- a/lib/auth_data_source.dart
++++ b/lib/auth_data_source.dart
+@@ -2,8 +2,10 @@ import 'dart:developer';
+ 
+ import 'package:dio/dio.dart';
+ 
++import 'api/api_client.dart';
++
+ class AuthDataSource {
+-  final Dio dio = Dio();
++  final Dio dio = ApiClient.dio;
+ 
+   Future<bool> signUp({
+     required String name,
+@@ -13,7 +15,7 @@ class AuthDataSource {
+   }) async {
+     try {
+       final response = await dio.post(
+-        'https://talabat639.runasp.net/api/Account/Register',
++        '/Account/Register',
+         data: {
+           'displayName': name,
+           'email': email,
+@@ -35,7 +37,7 @@ class AuthDataSource {
+   Future<bool> login({required String email, required String pass}) async {
+     try {
+       final response = await dio.post(
+-        'https://talabat639.runasp.net/api/Account/Login',
++        '/Account/Login',
+         data: {'email': email, 'password': pass},
+       );
+ 
+diff --git a/lib/helpers/app_strings.dart b/lib/helpers/app_strings.dart
+index 3ac1c77..328bad3 100644
+--- a/lib/helpers/app_strings.dart
++++ b/lib/helpers/app_strings.dart
+@@ -27,8 +27,8 @@ class AppStrings {
+       "Username must contain at least 3 letters.";
+   static const String usernameInvalidFormat =
+       "Username can only contain letters and numbers.";
+-  static const String passwordAtLeast8Char =
+-      'Password must be at least 8 characters long.';
++  static const String passwordAtLeast6Char =
++      'Password must be at least 6 characters long.';
+   static const String passwordAtLeast1Uppercase =
+       'Password must contain at least one uppercase letter.';
+   static const String passwordAtLeast1Lowercase =
+diff --git a/lib/helpers/github_button.dart b/lib/helpers/github_button.dart
+index e772a7a..759d403 100644
+--- a/lib/helpers/github_button.dart
++++ b/lib/helpers/github_button.dart
+@@ -21,7 +21,7 @@ class GithubButton extends StatelessWidget {
+             child: Row(
+               mainAxisAlignment: MainAxisAlignment.center,
+               children: [
+-                SvgPicture.asset('assets/icons/icon-github-1 1.svg'),
++                SvgPicture.asset('assets/icons/icon_github.svg'),
+                 SizedBox(width: 8),
+                 Text('GitHub', style: TextStyle(fontSize: 12)),
+               ],
+diff --git a/lib/helpers/validators.dart b/lib/helpers/validators.dart
+index 8da8e6c..e05a1d1 100644
+--- a/lib/helpers/validators.dart
++++ b/lib/helpers/validators.dart
+@@ -23,7 +23,7 @@ class Validator {
+       return AppStrings.fieldRequired;
+     }
+     if (password.length < 6) {
+-      return AppStrings.passwordAtLeast8Char;
++      return AppStrings.passwordAtLeast6Char;
+     }
+     if (!RegExp(r'[A-Z]').hasMatch(password)) {
+       return AppStrings.passwordAtLeast1Uppercase;
+diff --git a/lib/screens/filter_by_category/filter_categoty.dart b/lib/screens/filter_by_category/filter_category.dart
+similarity index 100%
+rename from lib/screens/filter_by_category/filter_categoty.dart
+rename to lib/screens/filter_by_category/filter_category.dart
+diff --git a/lib/screens/filter_screen/filter_screen.dart b/lib/screens/filter_screen/filter_screen.dart
+index f1596ca..68d1b62 100644
+--- a/lib/screens/filter_screen/filter_screen.dart
++++ b/lib/screens/filter_screen/filter_screen.dart
+@@ -3,6 +3,7 @@ import 'dart:developer';
+ import 'package:dio/dio.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter_bloc/flutter_bloc.dart';
++import 'package:otlop_app/api/api_client.dart';
+ import 'package:otlop_app/cubits/cart_cubit.dart';
+ import 'package:otlop_app/screens/details_screen/details_screen.dart';
+ import 'package:otlop_app/widgets/product_card.dart';
+@@ -29,10 +30,10 @@ class _ProductFilterScreenState extends State<ProductFilterScreen> {
+ 
+   Future getProducts() async {
+     try {
+-      final Dio dio = Dio();
++      final Dio dio = ApiClient.dio;
+ 
+       final response = await dio.get(
+-        'https://talabat639.runasp.net/api/Products',
++        '/Products',
+       );
+ 
+       items = response.data['data'];
+diff --git a/lib/screens/home_screen/home_screen.dart b/lib/screens/home_screen/home_screen.dart
+index 1b4e354..14a736c 100644
+--- a/lib/screens/home_screen/home_screen.dart
++++ b/lib/screens/home_screen/home_screen.dart
+@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
+ import 'package:flutter_svg/flutter_svg.dart';
+ import 'package:otlop_app/cubits/cubit_states.dart';
+ import 'package:otlop_app/cubits/product_cubit.dart';
+-import 'package:otlop_app/screens/filter_by_category/filter_categoty.dart';
++import 'package:otlop_app/screens/filter_by_category/filter_category.dart';
+ import 'package:otlop_app/widgets/brand_category.dart';
+ import 'package:otlop_app/helpers/colors.dart';
+ import 'package:otlop_app/widgets/category_card.dart';
+diff --git a/lib/screens/log_in_screen/log_in_screen.dart b/lib/screens/log_in_screen/log_in_screen.dart
+index fffbae8..3e99a48 100644
+--- a/lib/screens/log_in_screen/log_in_screen.dart
++++ b/lib/screens/log_in_screen/log_in_screen.dart
+@@ -175,7 +175,7 @@ class _LoginScreenState extends State<LoginScreen> {
+                           child: Row(
+                             mainAxisAlignment: MainAxisAlignment.center,
+                             children: [
+-                              SvgPicture.asset('assets/icons/icon-github-1 1.svg'),
++                              SvgPicture.asset('assets/icons/icon_github.svg'),
+                               const SizedBox(width: 8),
+                               const Text('GitHub', style: TextStyle(fontSize: 12)),
+                             ],
+@@ -198,7 +198,7 @@ class _LoginScreenState extends State<LoginScreen> {
+                             mainAxisAlignment: MainAxisAlignment.center,
+                             children: [
+                               SvgPicture.asset(
+-                                'assets/icons/gitlab-seeklogo.com 1.svg',
++                                'assets/icons/icon_gitlab.svg',
+                               ),
+                               const SizedBox(width: 8),
+                               const Text('GitLab', style: TextStyle(fontSize: 12)),
+diff --git a/lib/screens/order_screen/order_screen.dart b/lib/screens/order_screen/order_screen.dart
+index ae128ec..0ef09d4 100644
+--- a/lib/screens/order_screen/order_screen.dart
++++ b/lib/screens/order_screen/order_screen.dart
+@@ -38,7 +38,7 @@ class MyOrdersScreen extends StatelessWidget {
+                       date: '15 Aug 2026',
+                       status: OrderStatus.delivered,
+                       images: [
+-                        'assets/images/Iced Coffee.png',
++                        'assets/images/iced_coffee.png',
+                         'assets/images/Cheesecake.png',
+                       ],
+                       itemCount: 3,
+@@ -50,7 +50,7 @@ class MyOrdersScreen extends StatelessWidget {
+                       date: '12 Aug 2026',
+                       status: OrderStatus.processing,
+                       images: [
+-                        'assets/images/Caramel Drink.png',
++                        'assets/images/caramel_drink.png',
+                         'assets/images/Salad.png',
+                       ],
+                       itemCount: 3,
+diff --git a/lib/screens/signup/signup_screen.dart b/lib/screens/signup/signup_screen.dart
+index 71ad8a7..4959e0b 100644
+--- a/lib/screens/signup/signup_screen.dart
++++ b/lib/screens/signup/signup_screen.dart
+@@ -196,7 +196,7 @@ class _SignupScreenState extends State<SignupScreen> {
+                           child: Row(
+                             mainAxisAlignment: MainAxisAlignment.center,
+                             children: [
+-                              SvgPicture.asset('assets/icons/icon-github-1 1.svg'),
++                              SvgPicture.asset('assets/icons/icon_github.svg'),
+                               const SizedBox(width: 8),
+                               const Text('GitHub', style: TextStyle(fontSize: 12)),
+                             ],
+@@ -218,7 +218,7 @@ class _SignupScreenState extends State<SignupScreen> {
+                           child: Row(
+                             mainAxisAlignment: MainAxisAlignment.center,
+                             children: [
+-                              SvgPicture.asset('assets/icons/gitlab-seeklogo.com 1.svg'),
++                              SvgPicture.asset('assets/icons/icon_gitlab.svg'),
+                               const SizedBox(width: 8),
+                               const Text('GitLab', style: TextStyle(fontSize: 12)),
+                             ],
+diff --git a/pubspec.yaml b/pubspec.yaml
+index 27b76dd..438cbbf 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -1,5 +1,5 @@
+ name: otlop_app
+-description: "A new Flutter project."
++description: "Otlop: Flutter food and drinks ordering app (Bloc/Cubit + REST API)."
+ # The following line prevents the package from being accidentally published to
+ # pub.dev using `flutter pub publish`. This is preferred for private packages.
+ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+-- 
+2.34.1
+
