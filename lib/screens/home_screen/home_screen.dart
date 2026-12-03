@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:otlop_app/cubits/cubit_states.dart';
 import 'package:otlop_app/cubits/product_cubit.dart';
-import 'package:otlop_app/screens/filter_by_category/filter_categoty.dart';
+import 'package:otlop_app/screens/filter_by_category/filter_category.dart';
 import 'package:otlop_app/widgets/brand_category.dart';
 import 'package:otlop_app/helpers/colors.dart';
 import 'package:otlop_app/widgets/category_card.dart';

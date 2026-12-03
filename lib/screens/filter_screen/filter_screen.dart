@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:otlop_app/api/api_client.dart';
 import 'package:otlop_app/cubits/cart_cubit.dart';
 import 'package:otlop_app/screens/details_screen/details_screen.dart';
 import 'package:otlop_app/widgets/product_card.dart';
@@ -29,10 +30,10 @@ class _ProductFilterScreenState extends State<ProductFilterScreen> {
 
   Future getProducts() async {
     try {
-      final Dio dio = Dio();
+      final Dio dio = ApiClient.dio;
 
       final response = await dio.get(
-        'https://talabat639.runasp.net/api/Products',
+        '/Products',
       );
 
       items = response.data['data'];

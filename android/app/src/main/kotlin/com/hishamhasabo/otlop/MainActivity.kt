@@ -1,4 +1,4 @@
-package com.example.otlop_app
+package com.hishamhasabo.otlop
 
 import io.flutter.embedding.android.FlutterActivity
 

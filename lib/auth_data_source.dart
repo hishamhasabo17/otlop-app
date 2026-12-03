@@ -2,8 +2,10 @@ import 'dart:developer';
 
 import 'package:dio/dio.dart';
 
+import 'api/api_client.dart';
+
 class AuthDataSource {
-  final Dio dio = Dio();
+  final Dio dio = ApiClient.dio;
 
   Future<bool> signUp({
     required String name,
@@ -13,7 +15,7 @@ class AuthDataSource {
   }) async {
     try {
       final response = await dio.post(
-        'https://talabat639.runasp.net/api/Account/Register',
+        '/Account/Register',
         data: {
           'displayName': name,
           'email': email,
@@ -35,7 +37,7 @@ class AuthDataSource {
   Future<bool> login({required String email, required String pass}) async {
     try {
       final response = await dio.post(
-        'https://talabat639.runasp.net/api/Account/Login',
+        '/Account/Login',
         data: {'email': email, 'password': pass},
       );
 

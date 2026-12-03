@@ -1,14 +1,15 @@
 import 'dart:developer';
 import 'package:dio/dio.dart';
 import '../data/product_model.dart';
+import 'api_client.dart';
 
 class DataService {
-  final Dio dio = Dio();
+  final Dio dio = ApiClient.dio;
 
   Future<List<ProductModel>> getProducts() async {
     try {
       final response = await dio.get(
-        'https://talabat639.runasp.net/api/Products',
+        '/Products',
       );
 
       final List data = response.data['data'];
@@ -25,7 +26,7 @@ class DataService {
   Future<List> getCategories() async {
     try {
       final response = await dio.get(
-        'https://talabat639.runasp.net/api/Products/categories',
+        '/Products/categories',
       );
 
       return response.data;
@@ -38,7 +39,7 @@ class DataService {
   Future<List> getBrands() async {
     try {
       final response = await dio.get(
-        'https://talabat639.runasp.net/api/Products/brands',
+        '/Products/brands',
       );
 
       return response.data;

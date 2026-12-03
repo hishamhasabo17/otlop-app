@@ -23,7 +23,7 @@ class Validator {
       return AppStrings.fieldRequired;
     }
     if (password.length < 6) {
-      return AppStrings.passwordAtLeast8Char;
+      return AppStrings.passwordAtLeast6Char;
     }
     if (!RegExp(r'[A-Z]').hasMatch(password)) {
       return AppStrings.passwordAtLeast1Uppercase;

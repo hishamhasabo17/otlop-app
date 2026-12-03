@@ -21,7 +21,7 @@ class GithubButton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SvgPicture.asset('assets/icons/icon-github-1 1.svg'),
+                SvgPicture.asset('assets/icons/icon_github.svg'),
                 SizedBox(width: 8),
                 Text('GitHub', style: TextStyle(fontSize: 12)),
               ],
